@@ -35,6 +35,12 @@ pipeline {
                 junit 'test-reports/*.xml'
             }
         }
+
+	stage('Docker Check') {
+            steps {
+                bat 'docker version'
+            }
+        }
     }
 
     post {
