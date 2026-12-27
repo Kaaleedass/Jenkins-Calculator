@@ -41,6 +41,12 @@ pipeline {
                 bat 'docker version'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t calculator-test:%BUILD_NUMBER% .'
+            }
+        }
     }
 
     post {
